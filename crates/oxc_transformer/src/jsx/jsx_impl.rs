@@ -1116,10 +1116,12 @@ impl<'a> JsxImpl<'a, '_> {
         let mut prev = 0;
         while let Some((i, c)) = chars.next() {
             if c == '&' {
-                let start = i;
+                let mut start = i;
                 let mut end = None;
                 for (j, c) in chars.by_ref() {
-                    if c == ';' {
+                    if c == '&' {
+                        start = j;
+                    } else if c == ';' {
                         end.replace(j);
                         break;
                     }
